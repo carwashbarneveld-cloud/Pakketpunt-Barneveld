@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kan iemand anders mijn pakket ophalen? | Pakketpunt Barneveld</title>
 <meta name="description" content="Kun je zelf niet langskomen bij Pakketpunt Barneveld? Zo kan iemand anders je pakket uit de kluis ophalen.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#162746">
 <link rel="canonical" href="https://pakketpuntbarneveld.nl/blog/pakket-ophalen-voor-iemand-anders/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="nl_NL">
@@ -39,9 +42,11 @@
 <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
+<div class="melding" id="december" hidden><strong>Druk in december?</strong> Rond Sinterklaas en kerst is het extra druk. Kom 's avonds of vroeg in de ochtend, dan is het rustiger.</div>
 <header class="top"><div class="wrap">
   <a class="merk" href="/">Pakketpunt Barneveld</a>
-  <nav aria-label="Hoofdmenu"><a href="/#zo-werkt-het">Zo werkt het</a><a href="/blog/">Blog</a><a href="/#reviews">Reviews</a><a href="/#route">Route</a></nav>
+  <button class="menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu openen"><span></span><span></span><span></span></button>
+  <nav id="hoofdmenu" aria-label="Hoofdmenu"><a href="/#zo-werkt-het">Zo werkt het</a><a href="/blog/">Blog</a><a href="/#reviews">Reviews</a><a href="/#route">Route</a></nav>
 </div></header>
 <main>
 <article class="wrap smal blog">
@@ -74,6 +79,15 @@
     var k=(e.key||"").toLowerCase();
     if((e.ctrlKey||e.metaKey)&&["c","x","s","u","p","a"].indexOf(k)>-1) e.preventDefault();
   });
+})();
+(function(){
+  var k=document.querySelector(".menuknop"), m=document.getElementById("hoofdmenu");
+  if(k&&m) k.addEventListener("click",function(){
+    var open=m.classList.toggle("open");
+    k.setAttribute("aria-expanded",open); k.setAttribute("aria-label",open?"Menu sluiten":"Menu openen");
+  });
+  var d=document.getElementById("december");
+  if(d && new Date()<new Date(2027,0,1)) d.hidden=false;
 })();
 </script>
 </body>
