@@ -316,6 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
 /* Niet kopieren of bewaren */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .hero-foto picture{pointer-events:none}
 
@@ -330,6 +331,23 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .reviews .intro{margin:-.8rem 0 1.8rem;color:var(--muted);max-width:40rem}
 .reviews .knop.vol{background:var(--navy);border-color:var(--navy);color:var(--wit)}
 .reviews .knop.vol:hover{background:var(--aqua);border-color:var(--aqua);color:var(--navy)}
+.review-form{background:var(--wit);border:1px solid var(--line);border-radius:12px;padding:1.6rem;max-width:36rem}
+.review-form h3{margin:0 0 1rem;font-size:1.2rem}
+.review-form label.veld{display:block;font-weight:600;font-size:.95rem;margin:0 0 .35rem}
+.review-form input[type=text],.review-form textarea{width:100%;font:inherit;color:var(--navy);border:1.5px solid var(--line);border-radius:8px;padding:.7rem .8rem;margin:0 0 1.1rem;background:var(--wit)}
+.review-form input[type=text]:focus,.review-form textarea:focus{outline:none;border-color:var(--navy)}
+.review-form textarea{min-height:7rem;resize:vertical}
+.sterkeus{border:0;padding:0;margin:0 0 1.1rem}
+.sterrij{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.2rem}
+.review-form button{font:inherit;font-weight:600;cursor:pointer}
+.sterkeus legend{font-weight:600;font-size:.95rem;padding:0;margin-bottom:.35rem}
+.sterkeus input{position:absolute;opacity:0;width:1px;height:1px}
+.sterkeus label{font-size:2rem;line-height:1;color:#cfd8e6;cursor:pointer;transition:color .15s ease}
+.sterrij input:checked ~ label,.sterrij label:hover,.sterrij label:hover ~ label{color:#e0a800}
+.sterkeus input:focus-visible + label{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+.honing{position:absolute;left:-9999px}
+.form-melding{margin:1rem 0 0;font-weight:500}
+.form-melding.fout{color:#b3261e}
 
 @media (max-width:820px){
   .hero .wrap{grid-template-columns:1fr;gap:2.5rem}
@@ -477,16 +495,28 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   <section class="reviews" id="reviews" aria-labelledby="reviews-kop">
     <div class="wrap">
       <h2 id="reviews-kop">Wat bezoekers zeggen</h2>
-      <p class="intro">Ben je hier geweest? Laat ons weten wat je ervan vond. Daar helpen we andere bezoekers mee.</p>
-      <ul class="review-lijst"><!--
-        Een review toevoegen? Kopieer dit blok en vul het in:
-        <li class="review">
-          <span class="sterren" aria-label="5 van de 5 sterren">★★★★★</span>
-          <p>Tekst van de review</p>
-          <span class="naam">Naam</span>
-        </li>
-      --></ul>
-      <a class="knop vol" href="https://www.google.com/maps/search/?api=1&amp;query=Pakketpunt+Barneveld+Valkseweg+104" target="_blank" rel="noopener">Schrijf een review</a>
+      <p class="intro">Ben je hier geweest? Laat weten wat je ervan vond. Daar help je andere bezoekers mee.</p>
+      <ul class="review-lijst" id="review-lijst"></ul>
+      <form class="review-form" id="review-form" hidden novalidate>
+        <h3>Schrijf een review</h3>
+        <label class="veld" for="r-naam">Je naam</label>
+        <input type="text" id="r-naam" name="naam" maxlength="40" autocomplete="given-name" required>
+        <fieldset class="sterkeus">
+          <legend>Hoeveel sterren geef je?</legend>
+          <div class="sterrij">
+          <input type="radio" id="s5" name="sterren" value="5"><label for="s5" title="5 sterren">★</label>
+          <input type="radio" id="s4" name="sterren" value="4"><label for="s4" title="4 sterren">★</label>
+          <input type="radio" id="s3" name="sterren" value="3"><label for="s3" title="3 sterren">★</label>
+          <input type="radio" id="s2" name="sterren" value="2"><label for="s2" title="2 sterren">★</label>
+          <input type="radio" id="s1" name="sterren" value="1"><label for="s1" title="1 ster">★</label>
+          </div>
+        </fieldset>
+        <label class="veld" for="r-tekst">Je review</label>
+        <textarea id="r-tekst" name="tekst" maxlength="600" required></textarea>
+        <div class="honing" aria-hidden="true"><label for="r-web">Laat leeg</label><input type="text" id="r-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="knop vol" type="submit">Versturen</button>
+        <p class="form-melding" id="form-melding" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -555,11 +585,63 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 /* Niet kopieren, knippen, slepen of rechtsklikken */
 (function(){
   ["contextmenu","copy","cut","dragstart","selectstart"].forEach(function(t){
-    document.addEventListener(t,function(e){e.preventDefault()});
+    document.addEventListener(t,function(e){
+      if(e.target&&e.target.closest&&e.target.closest("input,textarea")) return;
+      e.preventDefault();
+    });
   });
   document.addEventListener("keydown",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("input,textarea")) return;
     var k=(e.key||"").toLowerCase();
     if((e.ctrlKey||e.metaKey)&&["c","x","s","u","p","a"].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+</script>
+
+<script>
+/* Reviews: link naar het Google Apps Script. Leeg = formulier blijft verborgen */
+var REVIEW_URL="";
+(function(){
+  if(!REVIEW_URL) return;
+  var lijst=document.getElementById("review-lijst");
+  var form=document.getElementById("review-form");
+  var melding=document.getElementById("form-melding");
+  form.hidden=false;
+
+  fetch(REVIEW_URL).then(function(r){return r.json()}).then(function(items){
+    items.forEach(function(it){
+      var li=document.createElement("li"); li.className="review";
+      var st=document.createElement("span"); st.className="sterren";
+      var n=Math.max(1,Math.min(5,parseInt(it.sterren,10)||5));
+      st.textContent="★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);
+      st.setAttribute("aria-label",n+" van de 5 sterren");
+      var p=document.createElement("p"); p.textContent=it.tekst;
+      var nm=document.createElement("span"); nm.className="naam"; nm.textContent=it.naam;
+      li.appendChild(st); li.appendChild(p); li.appendChild(nm);
+      lijst.appendChild(li);
+    });
+  }).catch(function(){});
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var naam=form.naam.value.trim(), tekst=form.tekst.value.trim();
+    var ster=form.querySelector("input[name=sterren]:checked");
+    melding.className="form-melding";
+    if(!naam||!ster||tekst.length<5){
+      melding.className="form-melding fout";
+      melding.textContent="Vul je naam in, kies het aantal sterren en schrijf een korte review.";
+      return;
+    }
+    var knop=form.querySelector("button"); knop.disabled=true;
+    fetch(REVIEW_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({naam:naam,sterren:ster.value,tekst:tekst,website:form.website.value})})
+    .then(function(){
+      form.reset();
+      melding.textContent="Bedankt! Je review staat online zodra we hem hebben bekeken.";
+    }).catch(function(){
+      melding.className="form-melding fout";
+      melding.textContent="Versturen lukte niet. Probeer het later nog eens.";
+    }).then(function(){knop.disabled=false});
   });
 })();
 </script>
