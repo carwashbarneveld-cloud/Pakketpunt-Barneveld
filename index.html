@@ -718,12 +718,35 @@ footer .ig{color:var(--aqua);text-underline-offset:3px}
 </script>
 
 <script>
-/* Reviews: het formulier stuurt de review via Web3Forms naar de mail */
+/* Reviews. REVIEW_URL = link van het Google Apps Script (eindigt op /exec).
+   Leeg: reviews gaan via Web3Forms naar de mail. Gevuld: meteen online + melding in Telegram. */
+var REVIEW_URL="";
 (function(){
   var form=document.getElementById("review-form");
   var melding=document.getElementById("form-melding");
+  var lijst=document.getElementById("review-lijst");
   if(!form) return;
   form.hidden=false;
+
+  function kaart(naam,n,tekst,bovenaan){
+    var li=document.createElement("li"); li.className="review";
+    var st=document.createElement("span"); st.className="sterren";
+    st.textContent="★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);
+    st.setAttribute("aria-label",n+" van de 5 sterren");
+    var p=document.createElement("p"); p.textContent=tekst;
+    var nm=document.createElement("span"); nm.className="naam"; nm.textContent=naam;
+    li.appendChild(st); li.appendChild(p); li.appendChild(nm);
+    if(bovenaan) lijst.insertBefore(li,lijst.firstChild); else lijst.appendChild(li);
+  }
+
+  if(REVIEW_URL){
+    fetch(REVIEW_URL).then(function(r){return r.json()}).then(function(items){
+      items.slice().reverse().forEach(function(it){
+        kaart(String(it.naam),Math.max(1,Math.min(5,parseInt(it.sterren,10)||5)),String(it.tekst),true);
+      });
+    }).catch(function(){});
+  }
+
   form.addEventListener("submit",function(e){
     e.preventDefault();
     var naam=form.naam.value.trim(), tekst=form.tekst.value.trim();
@@ -738,21 +761,19 @@ footer .ig{color:var(--aqua);text-underline-offset:3px}
     var n=parseInt(ster.value,10);
     var knop=form.querySelector("button"); knop.disabled=true;
     melding.textContent="Bezig met versturen...";
-    fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({
-        access_key:"944ca94e-ffa4-45b5-a4f2-fa807a7ed9dc",
-        subject:"Nieuwe review Pakketpunt Barneveld ("+n+" sterren)",
-        from_name:"Pakketpunt Barneveld website",
-        Naam:naam,
-        Sterren:"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)+" ("+n+" van 5)",
-        Review:tekst
-      })
-    }).then(function(r){return r.json()}).then(function(d){
-      if(!d.success) throw new Error();
+    var verzoek = REVIEW_URL
+      ? fetch(REVIEW_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+          body:JSON.stringify({naam:naam,sterren:n,tekst:tekst})})
+      : fetch("https://api.web3forms.com/submit",{method:"POST",
+          headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body:JSON.stringify({access_key:"944ca94e-ffa4-45b5-a4f2-fa807a7ed9dc",
+            subject:"Nieuwe review Pakketpunt Barneveld ("+n+" sterren)",from_name:"Pakketpunt Barneveld website",
+            Naam:naam,Sterren:"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)+" ("+n+" van 5)",Review:tekst})})
+        .then(function(r){return r.json()}).then(function(d){ if(!d.success) throw new Error(); });
+    verzoek.then(function(){
       form.reset();
-      melding.textContent="Bedankt! Je review staat online zodra we hem hebben bekeken.";
+      if(REVIEW_URL){ kaart(naam,n,tekst,true); melding.textContent="Bedankt! Je review staat nu online."; }
+      else melding.textContent="Bedankt! Je review staat online zodra we hem hebben bekeken.";
     }).catch(function(){
       melding.className="form-melding fout";
       melding.textContent="Versturen lukte niet. Probeer het later nog eens.";
