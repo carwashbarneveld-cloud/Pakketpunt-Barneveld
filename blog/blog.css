@@ -49,3 +49,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   .top nav.open{display:flex}
   .top nav a{padding:.75rem 0;border-top:1px solid rgba(166,186,218,.2);font-size:1.05rem}
 }
+/* Nieuwe look: lichte kop en voet, gelijk aan de hoofdpagina */
+.top{background:#fff;color:var(--navy);border-bottom:1px solid rgba(22,39,70,.18);position:sticky;top:0;z-index:20}
+.top nav a{color:rgba(22,39,70,.78)}
+.top nav a:hover{color:var(--navy)}
+.menuknop span{background:var(--navy)}
+footer{background:#eef2f9;color:var(--navy);border-top:1px solid rgba(22,39,70,.18)}
+footer a{color:var(--navy)}
