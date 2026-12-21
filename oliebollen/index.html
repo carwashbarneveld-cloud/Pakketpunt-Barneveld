@@ -63,9 +63,16 @@
   .info{font-size:14px;color:var(--zacht)}
   footer{text-align:center;font-size:13px;color:var(--zacht);margin-top:30px}
   .verborgen{display:none}
+  #vuurwerk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  .jaar{display:inline-block;margin-top:8px;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--navy);background:linear-gradient(90deg,#a6bada,#ffd76a,#a6bada);background-size:200% 100%;padding:4px 12px;border-radius:999px;animation:glans 3s linear infinite}
+  @keyframes glans{to{background-position:-200% 0}}
+  header h1{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both .15s}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){header h1,.jaar{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="vuurwerk" aria-hidden="true"></canvas>
 <div class="wrap">
 
   <header>
@@ -76,7 +83,7 @@
     </div>
     <h1>Oliebollen bestellen</h1>
     <p class="sub">Bestel vooraf en haal ze vers op bij Carwash Barneveld.</p>
-    <span class="bakker">Vers gebakken door Bakker de Vries</span>
+    <span class="bakker">Vers gebakken door Bakker de Vries</span><br><span class="jaar">🎆 Op naar 2027! 🎆</span>
   </header>
 
   <form id="bestelform" novalidate>
@@ -297,9 +304,48 @@ $("bestelform").addEventListener("submit", async e => {
     $("klaarTekst").textContent += " Online betalen lukte nu niet, je betaalt bij ophalen.";
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
+  Vuurwerk.show(8);
 });
 
 bereken();
+</script>
+<script>
+/* Vuurwerk voor oud en nieuw: kort, licht en stopt vanzelf */
+const Vuurwerk = (() => {
+  const c = document.getElementById("vuurwerk"), x = c.getContext("2d");
+  const rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const kleuren = ["#a6bada", "#162746", "#ffd76a", "#ff7a59", "#5bc0eb", "#ffffff"];
+  let deeltjes = [], bezig = false;
+  function maat(){ c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; }
+  addEventListener("resize", maat); maat();
+  function knal(px, py, aantal){
+    const kleur = kleuren[Math.floor(Math.random() * kleuren.length)];
+    for (let i = 0; i < aantal; i++){
+      const hoek = Math.random() * Math.PI * 2, snel = 2 + Math.random() * 4;
+      deeltjes.push({ x: px * devicePixelRatio, y: py * devicePixelRatio,
+        vx: Math.cos(hoek) * snel * devicePixelRatio, vy: Math.sin(hoek) * snel * devicePixelRatio,
+        leven: 1, kleur: Math.random() < .25 ? "#ffd76a" : kleur });
+    }
+    if (!bezig){ bezig = true; requestAnimationFrame(teken); }
+  }
+  function teken(){
+    x.clearRect(0, 0, c.width, c.height);
+    deeltjes = deeltjes.filter(d => d.leven > 0);
+    for (const d of deeltjes){
+      d.x += d.vx; d.y += d.vy; d.vy += .06 * devicePixelRatio; d.vx *= .985; d.leven -= .016;
+      x.globalAlpha = Math.max(d.leven, 0); x.fillStyle = d.kleur;
+      x.beginPath(); x.arc(d.x, d.y, 2.4 * devicePixelRatio, 0, 7); x.fill();
+    }
+    if (deeltjes.length) requestAnimationFrame(teken); else { bezig = false; x.clearRect(0, 0, c.width, c.height); }
+  }
+  function show(keer){
+    if (rustig) return;
+    for (let i = 0; i < keer; i++)
+      setTimeout(() => knal(innerWidth * (.15 + Math.random() * .7), innerHeight * (.12 + Math.random() * .3), 55), i * 260);
+  }
+  return { show };
+})();
+addEventListener("load", () => Vuurwerk.show(4));
 </script>
 <script data-goatcounter="https://jannick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
