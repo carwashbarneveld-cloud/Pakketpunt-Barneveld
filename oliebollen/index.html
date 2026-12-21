@@ -109,7 +109,7 @@
         <label class="keuze"><input type="radio" name="betaling" value="Bij ophalen" checked>
           <span>Bij ophalen<small>Pinnen of contant</small></span></label>
         <label class="keuze" id="keuzeVooraf"><input type="radio" name="betaling" value="Vooraf">
-          <span>Nu vooraf betalen<small>Met iDEAL via SumUp, na het bestellen</small></span></label>
+          <span>Nu vooraf betalen<small>Online via SumUp, je gaat direct door naar de betaalpagina</small></span></label>
       </div>
     </div>
 
@@ -141,7 +141,7 @@
     <div class="nr" id="klaarNr"></div>
     <p id="klaarTekst"></p>
     <div id="klaarBetaal" class="verborgen">
-      <p class="info">Betaal nu <strong id="klaarBedrag"></strong> via de knop hieronder. Zet je bestelnummer bij de omschrijving.</p>
+      <p class="info">Je gaat nu door naar SumUp om <strong id="klaarBedrag"></strong> te betalen. Gebeurt dat niet? Druk dan op de knop.</p>
       <a class="betaal" id="betaalLink" href="#" target="_blank" rel="noopener">Nu betalen</a>
     </div>
     <p class="info">Maak een schermafbeelding van deze pagina en laat die zien bij het ophalen.</p>
@@ -153,7 +153,6 @@
 <script>
 /* ====== INSTELLINGEN: hier pas je alles aan ====== */
 const SCRIPT_URL = "PLAK_HIER_JE_GOOGLE_SCRIPT_URL";   // de webapp-URL uit Google Apps Script
-const SUMUP_LINK = "";                                   // SumUp-betaallink; leeg = optie "vooraf betalen" staat uit
 
 const PRIJS_OLIEBOL = 1.50;
 const ACTIE_AANTAL = 6, ACTIE_PRIJS = 8.50;
@@ -218,12 +217,13 @@ if (eersteOpen) { // alle dagen dicht
   $("melding").innerHTML = 'Online bestellen is gesloten. Bel even naar <a href="tel:+31645938717">06 45 93 87 17</a>.';
 }
 
-// vooraf betalen alleen als er een SumUp-link is
-if (!SUMUP_LINK) {
-  const v = $("keuzeVooraf");
-  v.classList.add("uit");
-  v.querySelector("input").disabled = true;
-  v.querySelector("small").textContent = "Binnenkort mogelijk";
+// terug van SumUp
+const terug = new URLSearchParams(location.search).get("betaald");
+if (terug) {
+  $("bestelform").classList.add("verborgen");
+  $("klaar").classList.remove("verborgen");
+  $("klaarNr").textContent = terug.replace(/[^A-Z0-9-]/gi, "").slice(0, 12);
+  $("klaarTekst").textContent = "Is je betaling gelukt? Dan zie je dat ook in je bank. Je kunt je bestelling ophalen op de dag die je hebt gekozen.";
 }
 
 function maakNummer(){
@@ -255,25 +255,32 @@ $("bestelform").addEventListener("submit", async e => {
 
   const knop = $("verstuur");
   knop.disabled = true; knop.textContent = "Even geduld...";
+  let res = {};
   try {
-    await fetch(SCRIPT_URL, {
-      method: "POST", mode: "no-cors",
+    const r = await fetch(SCRIPT_URL, {
+      method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(data)
     });
+    res = await r.json();
+    if (!res.ok) throw new Error("niet gelukt");
   } catch (err) {
     knop.disabled = false; knop.textContent = "Bestelling plaatsen";
-    return m.textContent = "Er ging iets mis. Controleer je internet en probeer het opnieuw.";
+    return m.innerHTML = 'Er ging iets mis. Probeer het opnieuw of bel even naar <a href="tel:+31645938717">06 45 93 87 17</a>.';
   }
 
   $("bestelform").classList.add("verborgen");
   $("klaar").classList.remove("verborgen");
   $("klaarNr").textContent = nr;
   $("klaarTekst").textContent = `Ophalen: ${dag.value}. Totaal ${euro(totaal)}.`;
-  if (betaling === "Vooraf" && SUMUP_LINK) {
+  if (betaling === "Vooraf" && res.betaalUrl) {
     $("klaarBetaal").classList.remove("verborgen");
     $("klaarBedrag").textContent = euro(totaal);
-    $("betaalLink").href = SUMUP_LINK;
+    $("betaalLink").href = res.betaalUrl;
+    $("betaalLink").removeAttribute("target");
+    setTimeout(() => { location.href = res.betaalUrl; }, 1500);
+  } else if (betaling === "Vooraf") {
+    $("klaarTekst").textContent += " Online betalen lukte nu niet, je betaalt bij ophalen.";
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
