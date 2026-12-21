@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oliebollen bestellen | Pakketpunt Barneveld</title>
+<title>Oliebollen bestellen | Carwash Barneveld</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Bestel verse oliebollen en appelbeignets en haal ze op bij Pakketpunt Barneveld.">
+<meta name="description" content="Bestel verse oliebollen en appelbeignets en haal ze op bij Carwash Barneveld.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fbf6ee; --kaart:#ffffff; --tekst:#2b2118; --zacht:#7a6a5a;
-    --accent:#c8781e; --accent-donker:#a35f12; --lijn:#eadfcd; --goed:#2f7d4f; --fout:#b3261e;
+    --navy:#162746; --aqua:#a6bada;
+    --bg:#f2f6fa; --kaart:#ffffff; --tekst:#162746; --zacht:#5b6b85;
+    --accent:#162746; --accent-donker:#0e1a30; --lijn:#d9e3ee; --goed:#2f7d4f; --fout:#b3261e;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--tekst);line-height:1.5}
@@ -21,7 +22,16 @@
   .bol{font-size:52px;line-height:1}
   h1{font-size:28px;margin:8px 0 4px}
   .sub{color:var(--zacht);margin:0}
-  .bakker{display:inline-block;margin-top:10px;font-size:13px;background:#f3e6d2;color:var(--accent-donker);padding:4px 12px;border-radius:999px;font-weight:500}
+  .bakker{display:inline-block;margin-top:10px;font-size:13px;background:#e3ebf3;color:var(--navy);padding:4px 12px;border-radius:999px;font-weight:500}
+  .logos{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+  .logos img{max-height:72px;max-width:180px;object-fit:contain}
+  .logos .x{color:var(--aqua);font-size:22px;font-weight:700}
+  .slogan{color:var(--aqua);font-weight:600;font-size:14px;margin-top:4px}
+  header{border-bottom:4px solid var(--aqua);padding-bottom:18px!important}
+  .actie{background:var(--aqua);color:var(--navy)!important;display:inline-block;padding:2px 8px;border-radius:6px;margin-top:2px}
+  .teller button{border-color:var(--aqua)!important}
+  .keuze:has(input:checked){border-color:var(--navy);background:#eef3f8}
+  a{color:var(--navy)}
   .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 2px 10px rgba(80,50,10,.05)}
   h2{font-size:18px;margin:0 0 12px}
   .product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--lijn)}
@@ -48,7 +58,7 @@
   .knop:disabled{opacity:.5;cursor:not-allowed}
   .melding{margin-top:12px;font-size:14px;color:var(--fout);min-height:1em}
   .klaar{text-align:center}
-  .klaar .nr{font-size:26px;font-weight:700;color:var(--accent-donker);margin:6px 0}
+  .klaar .nr{font-size:26px;font-weight:700;color:var(--navy);background:var(--aqua);display:inline-block;padding:4px 16px;border-radius:10px;margin:6px 0}
   .betaal{display:inline-block;margin-top:12px;background:var(--goed);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:600}
   .info{font-size:14px;color:var(--zacht)}
   footer{text-align:center;font-size:13px;color:var(--zacht);margin-top:30px}
@@ -59,10 +69,14 @@
 <div class="wrap">
 
   <header>
-    <div class="bol">🍩</div>
+    <div class="logos">
+      <img src="carwash-barneveld-logo.png" alt="Carwash Barneveld" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:'Carwash Barneveld',style:'font-size:20px'}))">
+      <span class="x">×</span>
+      <img src="bakker-de-vries-logo.png" alt="Bakker de Vries" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:'Bakker de Vries',style:'font-size:20px'}))">
+    </div>
     <h1>Oliebollen bestellen</h1>
-    <p class="sub">Bestel vooraf en haal ze vers op bij Pakketpunt Barneveld.</p>
-    <span class="bakker">Een actie van Carwash Barneveld</span>
+    <p class="sub">Bestel vooraf en haal ze vers op bij Carwash Barneveld.</p>
+    <span class="bakker">Vers gebakken door Bakker de Vries</span>
   </header>
 
   <form id="bestelform" novalidate>
@@ -99,7 +113,7 @@
     <div class="kaart">
       <h2>2. Wanneer haal je op?</h2>
       <div class="keuzes" id="dagen"></div>
-      <p class="info">Ophalen bij Pakketpunt Barneveld, Valkseweg 104 in Barneveld.</p>
+      <p class="info">Ophalen bij Carwash Barneveld, Valkseweg 104 in Barneveld.</p>
       <p class="info" style="margin-bottom:0"><strong>Op de dag zelf bestellen?</strong> Bel even naar <a href="tel:+31645938717">06 45 93 87 17</a>.</p>
     </div>
 
@@ -135,7 +149,7 @@
   </form>
 
   <div class="kaart klaar verborgen" id="klaar">
-    <div class="bol">✅</div>
+    <div class="bol">🍩</div>
     <h2>Bedankt voor je bestelling!</h2>
     <p>Je bestelnummer is</p>
     <div class="nr" id="klaarNr"></div>
@@ -147,7 +161,7 @@
     <p class="info">Maak een schermafbeelding van deze pagina en laat die zien bij het ophalen.</p>
   </div>
 
-  <footer>Pakketpunt Barneveld · Carwash Barneveld · Valkseweg 104 · Barneveld</footer>
+  <footer><strong>Carwash Barneveld</strong> · Valkseweg 104 · Barneveld<div class="slogan">Stralend de weg op!</div></footer>
 </div>
 
 <script>
