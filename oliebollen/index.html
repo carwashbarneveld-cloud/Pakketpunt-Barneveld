@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliebollen bestellen | Pakketpunt Barneveld</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bestel verse oliebollen en appelbeignets en haal ze op bij Pakketpunt Barneveld.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6ee; --kaart:#ffffff; --tekst:#2b2118; --zacht:#7a6a5a;
+    --accent:#c8781e; --accent-donker:#a35f12; --lijn:#eadfcd; --goed:#2f7d4f; --fout:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--tekst);line-height:1.5}
+  .wrap{max-width:620px;margin:0 auto;padding:24px 16px 60px}
+  header{text-align:center;padding:18px 0 8px}
+  .bol{font-size:52px;line-height:1}
+  h1{font-size:28px;margin:8px 0 4px}
+  .sub{color:var(--zacht);margin:0}
+  .bakker{display:inline-block;margin-top:10px;font-size:13px;background:#f3e6d2;color:var(--accent-donker);padding:4px 12px;border-radius:999px;font-weight:500}
+  .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 2px 10px rgba(80,50,10,.05)}
+  h2{font-size:18px;margin:0 0 12px}
+  .product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--lijn)}
+  .product:last-child{border-bottom:0}
+  .pnaam{font-weight:600}
+  .pprijs{font-size:14px;color:var(--zacht)}
+  .actie{font-size:13px;color:var(--accent-donker);font-weight:600}
+  .teller{display:flex;align-items:center;gap:8px}
+  .teller button{width:38px;height:38px;border-radius:50%;border:1px solid var(--lijn);background:#fff;font-size:20px;cursor:pointer;color:var(--tekst)}
+  .teller button:active{transform:scale(.95)}
+  .teller input{width:46px;text-align:center;font:inherit;font-weight:600;border:1px solid var(--lijn);border-radius:10px;padding:6px 0}
+  label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--lijn);border-radius:12px;background:#fff}
+  textarea{min-height:70px;resize:vertical}
+  .keuzes{display:grid;gap:8px}
+  .keuze{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--lijn);border-radius:12px;padding:11px 12px;cursor:pointer;margin:0;font-weight:400}
+  .keuze input{margin-top:4px;accent-color:var(--accent)}
+  .keuze.uit{opacity:.45;cursor:not-allowed}
+  .keuze small{display:block;color:var(--zacht)}
+  .totaal{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:6px}
+  .regels{font-size:14px;color:var(--zacht);margin:0 0 8px;padding:0;list-style:none}
+  .knop{width:100%;margin-top:18px;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+  .knop:hover{background:var(--accent-donker)}
+  .knop:disabled{opacity:.5;cursor:not-allowed}
+  .melding{margin-top:12px;font-size:14px;color:var(--fout);min-height:1em}
+  .klaar{text-align:center}
+  .klaar .nr{font-size:26px;font-weight:700;color:var(--accent-donker);margin:6px 0}
+  .betaal{display:inline-block;margin-top:12px;background:var(--goed);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:600}
+  .info{font-size:14px;color:var(--zacht)}
+  footer{text-align:center;font-size:13px;color:var(--zacht);margin-top:30px}
+  .verborgen{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="bol">🍩</div>
+    <h1>Oliebollen bestellen</h1>
+    <p class="sub">Bestel vooraf en haal ze vers op bij Pakketpunt Barneveld.</p>
+    <span class="bakker">Een actie van Carwash Barneveld</span>
+  </header>
+
+  <form id="bestelform" novalidate>
+
+    <div class="kaart">
+      <h2>1. Wat wil je hebben?</h2>
+
+      <div class="product">
+        <div>
+          <div class="pnaam">Oliebol met krenten</div>
+          <div class="pprijs">€ 1,50 per stuk</div>
+          <div class="actie">Aanbieding: 6 voor € 8,50</div>
+        </div>
+        <div class="teller" data-veld="oliebol">
+          <button type="button" data-stap="-1" aria-label="Minder oliebollen">−</button>
+          <input type="number" id="oliebol" min="0" max="200" value="0" inputmode="numeric" aria-label="Aantal oliebollen">
+          <button type="button" data-stap="1" aria-label="Meer oliebollen">+</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <div>
+          <div class="pnaam">Appelbeignet</div>
+          <div class="pprijs">€ 2,50 per stuk</div>
+        </div>
+        <div class="teller" data-veld="beignet">
+          <button type="button" data-stap="-1" aria-label="Minder appelbeignets">−</button>
+          <input type="number" id="beignet" min="0" max="200" value="0" inputmode="numeric" aria-label="Aantal appelbeignets">
+          <button type="button" data-stap="1" aria-label="Meer appelbeignets">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kaart">
+      <h2>2. Wanneer haal je op?</h2>
+      <div class="keuzes" id="dagen"></div>
+      <p class="info">Ophalen bij Pakketpunt Barneveld, Valkseweg 104 in Barneveld.</p>
+      <p class="info" style="margin-bottom:0"><strong>Op de dag zelf bestellen?</strong> Bel even naar <a href="tel:+31645938717">06 45 93 87 17</a>.</p>
+    </div>
+
+    <div class="kaart">
+      <h2>3. Hoe wil je betalen?</h2>
+      <div class="keuzes">
+        <label class="keuze"><input type="radio" name="betaling" value="Bij ophalen" checked>
+          <span>Bij ophalen<small>Pinnen of contant</small></span></label>
+        <label class="keuze" id="keuzeVooraf"><input type="radio" name="betaling" value="Vooraf">
+          <span>Nu vooraf betalen<small>Met iDEAL via SumUp, na het bestellen</small></span></label>
+      </div>
+    </div>
+
+    <div class="kaart">
+      <h2>4. Jouw gegevens</h2>
+      <label for="naam">Naam</label>
+      <input type="text" id="naam" autocomplete="name" required>
+      <label for="telefoon">Telefoonnummer</label>
+      <input type="tel" id="telefoon" autocomplete="tel" required>
+      <label for="email">E-mailadres (mag leeg)</label>
+      <input type="email" id="email" autocomplete="email">
+      <label for="opmerking">Opmerking (mag leeg)</label>
+      <textarea id="opmerking"></textarea>
+    </div>
+
+    <div class="kaart">
+      <h2>Overzicht</h2>
+      <ul class="regels" id="regels"><li>Nog niets gekozen</li></ul>
+      <div class="totaal"><span>Totaal</span><span id="totaal">€ 0,00</span></div>
+      <button type="submit" class="knop" id="verstuur">Bestelling plaatsen</button>
+      <div class="melding" id="melding" role="alert"></div>
+    </div>
+  </form>
+
+  <div class="kaart klaar verborgen" id="klaar">
+    <div class="bol">✅</div>
+    <h2>Bedankt voor je bestelling!</h2>
+    <p>Je bestelnummer is</p>
+    <div class="nr" id="klaarNr"></div>
+    <p id="klaarTekst"></p>
+    <div id="klaarBetaal" class="verborgen">
+      <p class="info">Betaal nu <strong id="klaarBedrag"></strong> via de knop hieronder. Zet je bestelnummer bij de omschrijving.</p>
+      <a class="betaal" id="betaalLink" href="#" target="_blank" rel="noopener">Nu betalen</a>
+    </div>
+    <p class="info">Maak een schermafbeelding van deze pagina en laat die zien bij het ophalen.</p>
+  </div>
+
+  <footer>Pakketpunt Barneveld · Carwash Barneveld · Valkseweg 104 · Barneveld</footer>
+</div>
+
+<script>
+/* ====== INSTELLINGEN: hier pas je alles aan ====== */
+const SCRIPT_URL = "PLAK_HIER_JE_GOOGLE_SCRIPT_URL";   // de webapp-URL uit Google Apps Script
+const SUMUP_LINK = "";                                   // SumUp-betaallink; leeg = optie "vooraf betalen" staat uit
+
+const PRIJS_OLIEBOL = 1.50;
+const ACTIE_AANTAL = 6, ACTIE_PRIJS = 8.50;
+const PRIJS_BEIGNET = 2.50;
+
+// Ophaaldagen. "sluit" = tot wanneer je voor die dag kunt bestellen.
+const DAGEN = [
+  { waarde: "Dinsdag 30 december, 08:00 - 18:00", sluit: "2026-12-30T00:00:00" },
+  { waarde: "Woensdag 31 december, 08:00 - 13:00", sluit: "2026-12-31T00:00:00" }
+];
+/* ================================================= */
+
+const euro = n => "€ " + n.toFixed(2).replace(".", ",");
+const $ = id => document.getElementById(id);
+
+function prijsOliebollen(aantal){
+  const zakken = Math.floor(aantal / ACTIE_AANTAL);
+  const los = aantal % ACTIE_AANTAL;
+  return zakken * ACTIE_PRIJS + los * PRIJS_OLIEBOL;
+}
+
+function aantal(id){
+  const n = parseInt($(id).value, 10);
+  return isNaN(n) || n < 0 ? 0 : Math.min(n, 200);
+}
+
+function bereken(){
+  const o = aantal("oliebol"), b = aantal("beignet");
+  const po = prijsOliebollen(o), pb = b * PRIJS_BEIGNET;
+  const regels = [];
+  if (o) regels.push(`${o}x oliebol met krenten: ${euro(po)}`);
+  if (b) regels.push(`${b}x appelbeignet: ${euro(pb)}`);
+  $("regels").innerHTML = regels.length ? regels.map(r => `<li>${r}</li>`).join("") : "<li>Nog niets gekozen</li>";
+  $("totaal").textContent = euro(po + pb);
+  return { o, b, totaal: po + pb };
+}
+
+// plus en min knoppen
+document.querySelectorAll(".teller").forEach(t => {
+  const inp = t.querySelector("input");
+  t.querySelectorAll("button").forEach(k => k.addEventListener("click", () => {
+    inp.value = Math.max(0, Math.min(200, (parseInt(inp.value,10)||0) + parseInt(k.dataset.stap,10)));
+    bereken();
+  }));
+  inp.addEventListener("input", bereken);
+});
+
+// ophaaldagen tonen
+const nu = new Date();
+let eersteOpen = true;
+DAGEN.forEach((d, i) => {
+  const open = nu < new Date(d.sluit);
+  const lbl = document.createElement("label");
+  lbl.className = "keuze" + (open ? "" : " uit");
+  lbl.innerHTML = `<input type="radio" name="dag" value="${d.waarde}" ${open ? "" : "disabled"} ${open && eersteOpen ? "checked" : ""}>
+    <span>${d.waarde}<small>${open ? "Online bestellen kan tot de dag ervoor" : "Vandaag? Bel even 06 45 93 87 17"}</small></span>`;
+  if (open) eersteOpen = false;
+  $("dagen").appendChild(lbl);
+});
+if (eersteOpen) { // alle dagen dicht
+  $("verstuur").disabled = true;
+  $("melding").innerHTML = 'Online bestellen is gesloten. Bel even naar <a href="tel:+31645938717">06 45 93 87 17</a>.';
+}
+
+// vooraf betalen alleen als er een SumUp-link is
+if (!SUMUP_LINK) {
+  const v = $("keuzeVooraf");
+  v.classList.add("uit");
+  v.querySelector("input").disabled = true;
+  v.querySelector("small").textContent = "Binnenkort mogelijk";
+}
+
+function maakNummer(){
+  const tekens = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 4; i++) s += tekens[Math.floor(Math.random() * tekens.length)];
+  return "OB-" + s;
+}
+
+$("bestelform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("melding"); m.textContent = "";
+  const { o, b, totaal } = bereken();
+  const dag = document.querySelector('input[name="dag"]:checked');
+  const betaling = document.querySelector('input[name="betaling"]:checked').value;
+  const naam = $("naam").value.trim(), tel = $("telefoon").value.trim();
+
+  if (!o && !b) return m.textContent = "Kies eerst wat je wilt bestellen.";
+  if (!dag) return m.textContent = "Kies een ophaaldag.";
+  if (naam.length < 2) return m.textContent = "Vul je naam in.";
+  if (tel.replace(/\D/g, "").length < 10) return m.textContent = "Vul een geldig telefoonnummer in.";
+
+  const nr = maakNummer();
+  const data = {
+    bestelnummer: nr, naam, telefoon: tel,
+    email: $("email").value.trim(), opmerking: $("opmerking").value.trim(),
+    oliebollen: o, beignets: b, ophaaldag: dag.value, betaling
+  };
+
+  const knop = $("verstuur");
+  knop.disabled = true; knop.textContent = "Even geduld...";
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    });
+  } catch (err) {
+    knop.disabled = false; knop.textContent = "Bestelling plaatsen";
+    return m.textContent = "Er ging iets mis. Controleer je internet en probeer het opnieuw.";
+  }
+
+  $("bestelform").classList.add("verborgen");
+  $("klaar").classList.remove("verborgen");
+  $("klaarNr").textContent = nr;
+  $("klaarTekst").textContent = `Ophalen: ${dag.value}. Totaal ${euro(totaal)}.`;
+  if (betaling === "Vooraf" && SUMUP_LINK) {
+    $("klaarBetaal").classList.remove("verborgen");
+    $("klaarBedrag").textContent = euro(totaal);
+    $("betaalLink").href = SUMUP_LINK;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+bereken();
+</script>
+<script data-goatcounter="https://jannick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
